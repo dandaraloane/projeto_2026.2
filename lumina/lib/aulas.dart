@@ -108,13 +108,6 @@ class _AulasScreenState extends State<AulasScreen> {
     );
   }
 
-  void _navegarPara(Widget destino) {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => destino),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final currentDay = _weekDays[_selectedDayIndex];
@@ -168,7 +161,6 @@ class _AulasScreenState extends State<AulasScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Logo Lumina
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -188,8 +180,6 @@ class _AulasScreenState extends State<AulasScreen> {
               ),
             ],
           ),
-
-          // Título central da página ("Aulas") + Notificação + Avatar
           Row(
             children: [
               const Text(
@@ -561,54 +551,76 @@ class _AulasScreenState extends State<AulasScreen> {
               final item = items[index];
               final isSelected = index == _selectedNavIndex;
 
-              return GestureDetector(
-                onTap: () {
-                  if (index == 0) {
-                    _navegarPara(InicioScreen(userName: widget.userName));
-                  } else if (index == 1) {
-                    // Já está em Aulas
-                  } else if (index == 2) {
-                    _navegarPara(TarefasScreen(userName: widget.userName));
-                  } else if (index == 3) {
-                    _navegarPara(AgendaScreen(userName: widget.userName));
-                  } else if (index == 4) {
-                    _navegarPara(PerfilScreen(userName: widget.userName));
-                  }
-                },
-                behavior: HitTestBehavior.opaque,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 6,
+              return Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    if (index == 0) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => InicioScreen(userName: widget.userName),
+                        ),
+                      );
+                    } else if (index == 1) {
+                      // Já está em Aulas
+                    } else if (index == 2) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TarefasScreen(userName: widget.userName),
+                        ),
+                      );
+                    } else if (index == 3) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => AgendaScreen(userName: widget.userName),
+                        ),
+                      );
+                    } else if (index == 4) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => PerfilScreen(userName: widget.userName),
+                        ),
+                      );
+                    }
+                  },
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.purpleSoft
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          (isSelected ? item['activeIcon'] : item['icon'])
+                              as IconData,
+                          size: 22,
+                          color: isSelected ? AppColors.purple : AppColors.muted,
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.purpleSoft
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(14),
+                      const SizedBox(height: 4),
+                      Text(
+                        item['label'] as String,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
+                          color: isSelected ? AppColors.purple : AppColors.muted,
+                        ),
                       ),
-                      child: Icon(
-                        (isSelected ? item['activeIcon'] : item['icon'])
-                            as IconData,
-                        size: 22,
-                        color: isSelected ? AppColors.purple : AppColors.muted,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      item['label'] as String,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight:
-                            isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color: isSelected ? AppColors.purple : AppColors.muted,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             }),
