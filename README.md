@@ -54,13 +54,23 @@ Organização padrão dos arquivos do projeto (ajuste os nomes das pastas/arquiv
 
 ```text
 lumina/
-├── bin/
-│   └── lumina.dart          # Ponto de entrada principal da aplicação
-├── lib/
-│   ├── models/              # Modelos de dados e entidades
-│   ├── services/            # Regras de negócio e lógica principal
-│   └── utils/               # Funções auxiliares e validações
-├── test/
-│   └── lumina_test.dart     # Testes automatizados
-├── pubspec.yaml             # Gerenciador de dependências e metadados do Dart
-└── README.md                # Documentação do projeto****
+├── .dart_tool
+├── .idea
+├── android
+├── build
+├── ios
+├── lib/           
+│   ├── agenda.dart        # Tela responsável pelas data dos alunos
+│   ├── aulas.dart         # Grade curricular do aluno
+│   ├── cadastro.dart      # Tela de cadastro do aluno
+│   ├── inicio.dart        # Tela inicial da aplicação 
+│   ├── main.dart          # Login do protótipo
+│   ├── perfil.dart        # Perfil do aluno
+│   └── tarfefas.dart      # Tela responsável por armazenar as tarefas  e pendencias dos alunos      
+├── linux
+├── macos
+├── test
+├── web
+.gitignore
+README.md
+...              # Documentação do projeto****
