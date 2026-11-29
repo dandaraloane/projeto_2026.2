@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'main.dart';
 import 'aulas.dart';
 import 'perfil.dart';
+import 'inicio.dart';
+import 'agenda.dart';
 
 enum StatusTarefa { pendente, concluida }
 
@@ -163,13 +165,10 @@ class _TarefasScreenState extends State<TarefasScreen> {
     );
   }
 
-  // Abre a tela de perfil mantendo o nome do usuário.
-  void _abrirTelaPerfil() {
-    Navigator.push(
+  void _navegarPara(Widget destino) {
+    Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (_) => PerfilScreen(userName: widget.userName),
-      ),
+      MaterialPageRoute(builder: (_) => destino),
     );
   }
 
@@ -1175,21 +1174,15 @@ class _TarefasScreenState extends State<TarefasScreen> {
             return GestureDetector(
               onTap: () {
                 if (index == 0) {
-                  Navigator.pop(context);
+                  _navegarPara(InicioScreen(userName: widget.userName));
                 } else if (index == 1) {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => AulasScreen(userName: widget.userName),
-                    ),
-                  );
-                } else if (index == 4) {
-                  _abrirTelaPerfil();
-                } else {
+                  _navegarPara(AulasScreen(userName: widget.userName));
+                } else if (index == 2) {
                   setState(() => _selectedNavIndex = index);
-                  if (index != 2) {
-                    _showFeedback('Aba $label em breve');
-                  }
+                } else if (index == 3) {
+                  _navegarPara(AgendaScreen(userName: widget.userName));
+                } else if (index == 4) {
+                  _navegarPara(PerfilScreen(userName: widget.userName));
                 }
               },
               behavior: HitTestBehavior.opaque,

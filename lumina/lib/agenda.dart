@@ -1041,6 +1041,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
             final isSelected = index == 3; // Agenda ativa
             return Expanded(
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () {
                   if (index == 0) {
                     Navigator.pushReplacement(

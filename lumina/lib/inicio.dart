@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'main.dart';
 import 'aulas.dart';
@@ -63,40 +62,27 @@ class _InicioScreenState extends State<InicioScreen> {
     );
   }
 
-  void _abrirTelaAulas() {
-    Navigator.push(
+  void _navegarPara(Widget destino) {
+    Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (_) => AulasScreen(userName: widget.userName),
-      ),
+      MaterialPageRoute(builder: (_) => destino),
     );
+  }
+
+  void _abrirTelaAulas() {
+    _navegarPara(AulasScreen(userName: widget.userName));
   }
 
   void _abrirTelaTarefas() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => TarefasScreen(userName: widget.userName),
-      ),
-    );
+    _navegarPara(TarefasScreen(userName: widget.userName));
   }
 
   void _abrirTelaAgenda() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => AgendaScreen(userName: widget.userName),
-      ),
-    );
+    _navegarPara(AgendaScreen(userName: widget.userName));
   }
 
   void _abrirTelaPerfil() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => PerfilScreen(userName: widget.userName),
-      ),
-    );
+    _navegarPara(PerfilScreen(userName: widget.userName));
   }
 
   Future<void> _abrirModalNovoLembrete() async {
@@ -1037,6 +1023,7 @@ class _InicioScreenState extends State<InicioScreen> {
 
             return Expanded(
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () {
                   if (index == 0) {
                     setState(() => _selectedNavIndex = 0);

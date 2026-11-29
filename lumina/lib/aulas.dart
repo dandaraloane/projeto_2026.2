@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'agenda.dart';
+import 'inicio.dart';
 import 'main.dart'; // Importa AppColors e LuminaStarPainter
 import 'perfil.dart';
 import 'tarefas.dart';
@@ -103,16 +104,6 @@ class _AulasScreenState extends State<AulasScreen> {
         backgroundColor: AppColors.purple,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
-      ),
-    );
-  }
-
-  // Abre a tela de Perfil
-  void _abrirTelaPerfil() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => PerfilScreen(userName: widget.userName),
       ),
     );
   }
@@ -573,19 +564,15 @@ class _AulasScreenState extends State<AulasScreen> {
               return GestureDetector(
                 onTap: () {
                   if (index == 0) {
-                    // Volta para Início
-                    Navigator.pop(context);
+                    _navegarPara(InicioScreen(userName: widget.userName));
                   } else if (index == 1) {
                     // Já está em Aulas
                   } else if (index == 2) {
-                    // Vai para Tarefas
                     _navegarPara(TarefasScreen(userName: widget.userName));
                   } else if (index == 3) {
-                    // Vai para Agenda
                     _navegarPara(AgendaScreen(userName: widget.userName));
                   } else if (index == 4) {
-                    // Abre Perfil
-                    _abrirTelaPerfil();
+                    _navegarPara(PerfilScreen(userName: widget.userName));
                   }
                 },
                 behavior: HitTestBehavior.opaque,
