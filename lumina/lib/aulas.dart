@@ -1,7 +1,8 @@
-
 import 'package:flutter/material.dart';
+import 'agenda.dart';
 import 'main.dart'; // Importa AppColors e LuminaStarPainter
 import 'perfil.dart';
+import 'tarefas.dart';
 
 class AulaItem {
   final String disciplina;
@@ -35,7 +36,7 @@ class _AulasScreenState extends State<AulasScreen> {
   // Índice 5 corresponde a 'SÁB 28' (selecionado na imagem)
   int _selectedDayIndex = 5;
   // Índice 1 corresponde à aba 'Aulas' na barra inferior
-  int _selectedNavIndex = 1;
+  final int _selectedNavIndex = 1;
 
   final _weekDays = [
     {'label': 'SEG', 'day': '30', 'fullName': 'Segunda-feira'},
@@ -113,6 +114,13 @@ class _AulasScreenState extends State<AulasScreen> {
       MaterialPageRoute(
         builder: (_) => PerfilScreen(userName: widget.userName),
       ),
+    );
+  }
+
+  void _navegarPara(Widget destino) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => destino),
     );
   }
 
@@ -567,11 +575,17 @@ class _AulasScreenState extends State<AulasScreen> {
                   if (index == 0) {
                     // Volta para Início
                     Navigator.pop(context);
+                  } else if (index == 1) {
+                    // Já está em Aulas
+                  } else if (index == 2) {
+                    // Vai para Tarefas
+                    _navegarPara(TarefasScreen(userName: widget.userName));
+                  } else if (index == 3) {
+                    // Vai para Agenda
+                    _navegarPara(AgendaScreen(userName: widget.userName));
                   } else if (index == 4) {
                     // Abre Perfil
                     _abrirTelaPerfil();
-                  } else {
-                    setState(() => _selectedNavIndex = index);
                   }
                 },
                 behavior: HitTestBehavior.opaque,
