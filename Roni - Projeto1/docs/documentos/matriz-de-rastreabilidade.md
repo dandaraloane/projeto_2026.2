@@ -1,107 +1,181 @@
-# Matriz de Rastreabilidade — Sistema de Lembretes para Estudantes
+Matriz de Rastreabilidade
 
-## 1. Objetivo
+Sistema de Lembretes para Estudantes
 
-A matriz de rastreabilidade tem como objetivo relacionar os requisitos do sistema às histórias de usuário, à modelagem e aos testes, facilitando o acompanhamento do desenvolvimento e a verificação das funcionalidades.
+1. Introdução
 
-## 2. Requisitos funcionais
+A matriz de rastreabilidade apresenta a relação entre os requisitos, as histórias de usuário e os critérios utilizados para verificar o funcionamento do sistema.
 
-| Requisito | História de usuário relacionada | Modelagem | Teste | Implementação |
+Ela permite acompanhar a origem dos requisitos, identificar as histórias relacionadas e verificar quais critérios deverão ser utilizados durante os testes.
 
-|---|---|---|---|---|
+2. Matriz de rastreabilidade dos requisitos funcionais
 
-| RF01 – Visualizar aulas diárias | HU01 | A confirmar | A confirmar | A confirmar |
+RF-01 – Visualização das aulas
 
-| RF02 – Cadastrar lembretes | HU02 | A confirmar | A confirmar | A confirmar |
+Origem: SH-01 / Primeira entrega.
+História relacionada: US-01.
+Critérios de teste:
+- Cenário 1: Visualização de aulas com sucesso.
+- Cenário 2: Sem aulas programadas no dia.
+Prioridade: Must Have.
+Status: Especificado.
 
-| RF03 – Receber notificações | HU03 | A confirmar | A confirmar | A confirmar |
+RF-02 – Cadastro de lembretes
 
-| RF04 – Registrar prazos acadêmicos | HU04 | A confirmar | A confirmar | A confirmar |
+Origem: SH-01 / Primeira entrega.
+História relacionada: US-02.
+Critérios de teste:
+- Cenário 1: Cadastro de lembrete com dados válidos.
+- Cenário 2: Tentativa sem preencher campo obrigatório.
+Prioridade: Must Have.
+Status: Especificado.
 
-| RF05 – Editar e excluir lembretes | HU06 e HU07 | A confirmar | A confirmar | A confirmar |
+RF-03 – Notificação de compromissos
 
-| RF06 – Marcar lembretes como concluídos | HU08 | A confirmar | A confirmar | A confirmar |
+Origem: SH-01 / Primeira entrega.
+História relacionada: US-03.
+Critério de teste: Teste funcional de disparo de notificação push antes do prazo e verificação do consentimento opt-in.
+Prioridade: Must Have.
+Status: Especificado.
 
-| RF07 – Buscar e filtrar lembretes | HU05 | A confirmar | A confirmar | A confirmar |
+RF-04 – Prazos acadêmicos
 
-| RF08 – Importar calendário acadêmico | História relacionada a confirmar | A confirmar | A confirmar | A confirmar |
+Origem: SH-02 / Primeira entrega.
+Histórias relacionadas: US-04 e US-05.
+Critério de teste: Registro de prazo acadêmico crítico e exibição no calendário.
+Prioridade: Must Have.
+Status: Especificado.
 
-## 3. Requisitos não funcionais
+RF-05 – Edição e exclusão de lembretes
 
-| Requisito | Descrição | Verificação |
+Origem: SH-01 / Primeira entrega.
+Histórias relacionadas: US-06 e US-07.
+Critério de teste: Alteração dos dados do lembrete e remoção da lista.
+Prioridade: Should Have.
+Status: Especificado.
 
-|---|---|---|
+RF-06 – Marcação de lembretes como concluídos
 
-| RNF01 | Carregamento da tela principal em até 3 segundos. | Teste de desempenho |
+Origem: SH-01 / Primeira entrega.
+História relacionada: US-08.
+Critério de teste: Atualização do status do lembrete para "Concluído".
+Prioridade: Should Have.
+Status: Especificado.
 
-| RNF02 | Cadastro de lembrete em até 2 segundos. | Teste de desempenho |
+RF-07 – Filtro e busca de lembretes
 
-| RNF03 | Mensagens de erro em até 1 segundo. | Teste de tempo de resposta |
+Origem: SH-01.
+História relacionada: US-05.
+Critério de teste: Filtragem de lembretes por data e tipo de compromisso.
+Prioridade: Could Have.
+Status: Especificado.
 
-| RNF04 | Utilização de TLS 1.3 na comunicação e bcrypt para armazenamento de senhas. | Verificação de segurança |
+RF-08 – Importação do calendário acadêmico
 
-## 4. Regras de negócio e domínio
+Origem: SH-02.
+História relacionada: US-04.
+Critério de teste: Importação automática de datas do calendário acadêmico.
+Prioridade: Could Have.
+Status: Especificado.
 
-| Identificação | Regra | Requisito relacionado |
+3. Matriz de rastreabilidade dos requisitos não funcionais
 
-|---|---|---|
+RNF-01 – Desempenho
 
-| RD01 | Respeitar o calendário acadêmico da instituição. | RF04 |
+Origem: SH-03.
+História relacionada: US-01.
+Critério de teste: Teste de desempenho e carga, verificando o tempo de resposta da API em até 3 segundos sob conexões 4G/Wi-Fi.
+Prioridade: Should Have.
+Status: Especificado.
 
-| RN01 | Não permitir lembretes com datas anteriores à data atual. | RF02 e RF04 |
+RNF-02 – Usabilidade
 
-| RN02 | Solicitar autorização para enviar notificações. | RF03 |
+Origem: SH-01.
+História relacionada: US-02.
+Critério de teste: Teste de usabilidade, verificando a conclusão do cadastro de lembrete em até 1 minuto.
+Prioridade: Should Have.
+Status: Especificado.
 
-| RN03 | Permitir alterar as preferências de notificações. | RF03 |
+RNF-03 – Disponibilidade
 
-## 5. Restrições
+Origem: SH-03.
+Histórias relacionadas: US-01 a US-08.
+Critério de teste: Monitoramento do uptime do servidor, considerando disponibilidade mínima de 99%.
+Prioridade: Must Have.
+Status: Especificado.
 
-| Identificação | Restrição |
+RNF-04 – Segurança e privacidade
 
-|---|---|
+Origem: SH-04.
+História relacionada: US-03.
+Critério de teste: Teste de segurança para validação da criptografia TLS 1.3 e do hash bcrypt.
+Prioridade: Must Have.
+Status: Especificado.
 
-| REST01 | Aplicação Web. |
+4. Matriz de rastreabilidade do requisito de domínio
 
-| REST02 | Banco de dados relacional. |
+RD-01 – Regulamento acadêmico
 
-| REST03 | Stack tecnológica definida pela equipe. |
+Origem: SH-02 / Primeira entrega.
+História relacionada: US-04.
+Critério de teste: Bloqueio de prazos criados fora do período letivo.
+Prioridade: Must Have.
+Status: Especificado.
 
-| REST04 | Respeitar a LGPD. |
+5. Relação com o conflito entre stakeholders
 
-| REST05 | Dependência de conexão com internet. |
+Durante o levantamento dos requisitos, foi identificado um conflito entre o estudante (SH-01) e o responsável pela LGPD e segurança (SH-04).
 
-| REST06 | Respeitar cronograma e escopo do projeto. |
+O estudante deseja receber notificações sobre seus compromissos sem precisar passar por etapas extras. Por outro lado, o responsável pela LGPD e segurança exige consentimento prévio explícito para o envio de alertas, além da proteção dos dados armazenados.
 
-| REST07 | Utilizar ferramentas gratuitas ou de código aberto. |
+Como proposta de negociação, ficou definido que o sistema deverá apresentar um termo de consentimento no primeiro acesso do estudante, solicitando autorização para o recebimento de notificações.
 
-## 6. Acompanhamento da implementação
+O estudante também poderá gerenciar e alterar suas permissões de privacidade a qualquer momento nas configurações da conta.
 
-Os campos de modelagem, testes e implementação serão preenchidos conforme os artefatos forem desenvolvidos e as funcionalidades forem implementadas.
+Requisitos afetados: RF-03, RNF-04 e RD-01.
 
-| Requisito | Situação |
+História relacionada: US-03.
 
-|---|---|
+6. Relação com a modelagem
 
-| RF01 | A confirmar |
+A atividade de modelagem do projeto apresenta os seguintes artefatos:
 
-| RF02 | A confirmar |
+- Diagrama de casos de uso com os atores identificados.
+- Descrição textual do caso de uso UC01 – Visualizar Aulas Diárias.
+- Modelo de domínio (classes) com multiplicidades.
+- Diagrama de sequência de um fluxo que envolve sistema externo.
+- Diagrama de estados da entidade principal do domínio.
 
-| RF03 | A confirmar |
+UC01 – Visualizar Aulas Diárias
 
-| RF04 | A confirmar |
+Requisito relacionado: RF-01.
+Ator: Estudante.
+Objetivo: Permitir que o estudante visualize as aulas programadas para cada dia da semana.
 
-| RF05 | A confirmar |
+Pré-condição: O estudante está na tela principal da aplicação.
 
-| RF06 | A confirmar |
+Gatilho: O estudante seleciona um dia da semana.
 
-| RF07 | A confirmar |
+Fluxo principal: O estudante abre a tela principal, seleciona o dia desejado e o sistema verifica e apresenta as aulas programadas para aquele dia, incluindo horários e salas.
 
-| RF08 | A confirmar |
+Fluxo de exceção: Caso o dia selecionado não possua aulas programadas, o sistema exibe a mensagem "Não existem aulas programadas para este dia".
 
-| RNF01 | A confirmar |
+Pós-condição: As aulas do dia selecionado ficam disponíveis para consulta pelo estudante ou, caso não existam aulas, a ausência de programação é informada pelo sistema.
 
-| RNF02 | A confirmar |
+7. Relação com a implementação
 
-| RNF03 | A confirmar |
+A implementação deverá ser acompanhada conforme as funcionalidades forem desenvolvidas no código-fonte.
 
-| RNF04 | A confirmar |
+Os requisitos funcionais e não funcionais deverão ser utilizados como referência para verificar se as funcionalidades implementadas correspondem ao que foi especificado.
+
+Os arquivos e componentes de código responsáveis por cada requisito deverão ser identificados pela equipe durante o desenvolvimento.
+
+Status da implementação: A verificar no código-fonte.
+
+8. Considerações finais
+
+A matriz foi organizada para facilitar o acompanhamento dos requisitos durante o desenvolvimento do sistema.
+
+Conforme as funcionalidades forem implementadas e testadas, os status poderão ser atualizados de acordo com os resultados obtidos.
+
+Dessa forma, será possível acompanhar a relação entre os requisitos, as histórias de usuário, a modelagem e a implementação do projeto.
