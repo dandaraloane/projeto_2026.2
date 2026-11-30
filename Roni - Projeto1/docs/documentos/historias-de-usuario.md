@@ -1,194 +1,390 @@
-# Histórias de Usuário — Sistema de Lembretes para Estudantes
+Histórias de Usuário
 
-## HU01 – Visualizar aulas diárias
+Sistema de Lembretes para Estudantes
 
-*Como* estudante,
+1. Introdução
 
-*Quero* visualizar as aulas programadas para cada dia da semana,
+Este documento apresenta as histórias de usuário desenvolvidas para o Sistema de Lembretes para Estudantes.
 
-*Para* organizar minha rotina diária de estudos.
+As histórias representam as necessidades dos estudantes em relação à organização de suas atividades acadêmicas e foram elaboradas durante as primeiras entregas do projeto.
 
-*Prioridade:* Must Have.
+2. Histórias de usuário – Primeira entrega
 
-### Critérios de aceitação
+HU01 – Visualizar Aulas Diárias
 
-*Cenário 1 – Visualizar aulas de um dia*
+Como estudante, quero visualizar as aulas programadas para cada dia da semana, para organizar a minha rotina de estudos.
 
-Dado que o estudante está na tela principal,
+Avaliação INVEST: Pequena, independente, testável e valiosa.
 
-Quando seleciona um dia da semana,
+HU02 – Cadastrar Lembrete Acadêmico
 
-Então o sistema deverá exibir as aulas programadas para aquele dia, incluindo horários e salas.
+Como estudante, quero cadastrar um lembrete de atividade acadêmica, para não me esquecer de tarefas importantes.
 
-*Cenário 2 – Dia sem aulas*
+Avaliação INVEST: Simples e focada em valor imediato.
 
-Dado que o estudante selecionou um dia sem aulas cadastradas,
+HU03 – Receber Notificações de Compromissos
 
-Quando o sistema consultar as aulas daquele dia,
+Como estudante, quero receber notificações automáticas sobre os meus compromissos, para ser alertado a tempo.
 
-Então deverá exibir uma mensagem informando que não existem aulas programadas.
+Avaliação INVEST: Depende do cadastro (HU02), mas é testável isoladamente simulando um compromisso existente.
 
----
+HU04 – Cadastrar Prazos Importantes (Rematrícula/Provas)
 
-## HU02 – Cadastrar lembretes
+Como estudante, quero registrar prazos críticos, como rematrícula, exames e entrega de trabalhos, para gerir melhor o meu calendário escolar.
 
-*Como* estudante,
+Avaliação INVEST: Independente e de alto valor prático.
 
-*Quero* cadastrar lembretes personalizados de atividades acadêmicas,
+HU05 – Visualizar Prazos Cadastrados
 
-*Para* não esquecer tarefas e compromissos importantes.
+Como estudante, quero consultar a lista de prazos acadêmicos importantes num calendário ou dashboard, para ter uma visão geral do semestre.
 
-*Prioridade:* Must Have.
+Avaliação INVEST: Pequena e muito útil.
 
-### Critérios de aceitação
+HU06 – Editar Lembrete
 
-*Cenário 1 – Cadastro realizado*
+Como estudante, quero editar um lembrete já existente, para corrigir informações erradas ou mudar datas.
 
-Dado que o estudante está na tela de cadastro de lembretes,
+Avaliação INVEST: Rápida de implementar e testar.
 
-Quando preenche as informações necessárias e salva,
+HU07 – Excluir Lembrete
 
-Então o sistema deverá cadastrar o lembrete e exibi-lo na lista de atividades.
+Como estudante, quero excluir um lembrete obsoleto, para manter a minha lista de tarefas limpa e organizada.
 
-*Cenário 2 – Campo obrigatório não preenchido*
+Avaliação INVEST: Totalmente independente.
 
-Dado que o estudante está preenchendo o cadastro de lembrete,
+HU08 – Desempenho de Carregamento Rápido
 
-Quando deixa um campo obrigatório vazio e tenta salvar,
+Como utilizador, quero que a tela principal carregue em até 3 segundos, para não perder tempo com lentidão.
 
-Então o sistema deverá informar que o preenchimento é necessário e não deverá concluir o cadastro.
+Avaliação INVEST: Focada em restrição não funcional (RNF01).
 
----
+3. Critérios de aceitação – Primeira entrega
 
-## HU03 – Receber notificações
+Os critérios de aceitação foram elaborados utilizando o padrão Gherkin para as histórias priorizadas.
 
-*Como* estudante,
+3.1 HU02 – Cadastrar Lembrete
 
-*Quero* receber notificações sobre meus compromissos próximos,
+Cenário feliz – Cadastro de lembrete com sucesso
 
-*Para* ser lembrado das atividades e evitar perder prazos.
+Dado que o estudante está na tela de criação de lembretes.
 
-*Prioridade:* Should Have.
+Quando preenche o título "Prova de engenharia de requisitos", a data "25/10/2026" e clica em "Salvar".
 
-### Critérios de aceitação
+Então o lembrete deve ser guardado com sucesso.
 
-- O estudante deve receber notificações dos compromissos cadastrados.
+E o estudante deve visualizar o lembrete na sua lista de atividades.
 
-- O envio das notificações deverá respeitar as permissões definidas pelo estudante.
+Cenário de exceção – Tentativa de cadastro com campos obrigatórios vazios
 
----
+Dado que o estudante está na tela de criação de lembretes.
 
-## HU04 – Registrar prazos acadêmicos
+Quando tenta enviar o formulário sem preencher o título.
 
-*Como* estudante,
+Então o sistema deve exibir uma mensagem de erro "O campo título é obrigatório".
 
-*Quero* registrar prazos importantes, como provas, trabalhos e rematrícula,
+E o lembrete não deve ser criado.
 
-*Para* organizar meu calendário acadêmico e não perder datas importantes.
+3.2 HU04 – Cadastrar Prazos Importantes
 
-*Prioridade:* Must Have.
+Cenário feliz – Registro de prazo de rematrícula com sucesso
 
-### Critérios de aceitação
+Dado que o estudante abre a aba de prazos acadêmicos.
 
-*Cenário 1 – Cadastro de prazo*
+Quando seleciona o tipo "Rematrícula", define o prazo limite para "30/11/2026" e confirma.
 
-Dado que o estudante está na área de prazos acadêmicos,
+Então o prazo deve ficar visível na agenda do estudante com destaque de prioridade.
 
-Quando informa os dados de um prazo e confirma o cadastro,
+Cenário de exceção – Data de prazo inválida
 
-Então o sistema deverá registrar o prazo e permitir sua visualização.
+Dado que o estudante está registrando um novo prazo acadêmico.
 
-*Cenário 2 – Data inválida*
+Quando coloca uma data que já passou.
 
-Dado que o estudante está cadastrando um prazo,
+Então o sistema deve bloquear o registro e mostrar a mensagem "A data limite não pode ser anterior ao dia atual".
 
-Quando informa uma data anterior à data atual,
+3.3 HU01 – Visualizar Aulas Diárias
 
-Então o sistema deverá impedir o cadastro e informar que a data não é válida.
+Cenário feliz – Visualização de aulas para o dia selecionado
 
----
+Dado que o estudante abre a tela principal da aplicação.
 
-## HU05 – Buscar e filtrar lembretes
+Quando seleciona o dia "Quarta-feira".
 
-*Como* estudante,
+Então o sistema deve exibir a lista de aulas programadas para esse dia com horários e salas.
 
-*Quero* buscar e filtrar lembretes por data e tipo de compromisso,
+Cenário de exceção – Ausência de aulas no dia selecionado
 
-*Para* encontrar mais facilmente uma atividade específica.
+Dado que o estudante abre a tela principal da aplicação.
 
-*Prioridade:* Could Have.
+Quando seleciona um dia em que não existem aulas programadas.
 
-### Critérios de aceitação
+Então o sistema deve exibir a mensagem "Não existem aulas programadas para este dia".
 
-- O estudante deverá conseguir buscar lembretes utilizando os filtros disponíveis.
+4. Backlog da primeira entrega – MoSCoW
 
-- Os resultados deverão corresponder aos filtros selecionados.
+O backlog inicial foi organizado de acordo com a importância das funcionalidades para o estudante.
 
----
+Must Have:
 
-## HU06 – Editar lembretes
+HU01 – Visualizar Aulas. É a funcionalidade central de valor imediato para o estudante.
 
-*Como* estudante,
+HU02 – Cadastrar Lembrete. Permite ao usuário interagir ativamente com a aplicação.
 
-*Quero* editar lembretes que já foram cadastrados,
+HU04 – Cadastrar Prazos e HU05 – Visualizar Prazos. Resolvem a dificuldade de acompanhar prazos acadêmicos.
 
-*Para* corrigir ou atualizar suas informações quando necessário.
+Should Have:
 
-*Prioridade:* Should Have.
+HU03 – Receber Notificações. É importante para a permanência do usuário, mas depende de os lembretes já estarem sendo criados.
 
-### Critérios de aceitação
+HU06 – Editar e HU07 – Excluir Lembrete. Facilitam a atualização dos dados, mas não são obrigatórios na primeira versão.
 
-- O estudante deverá conseguir selecionar um lembrete existente para edição.
+Could Have:
 
-- Após salvar as alterações, o sistema deverá apresentar as informações atualizadas.
+HU08 – Aceleração extra para evitar travamentos.
 
----
+5. Histórias de usuário – Ciclo 1
 
-## HU07 – Excluir lembretes
+As histórias foram organizadas novamente durante o Ciclo 1, mantendo as funcionalidades do projeto e incluindo ajustes na descrição e nos requisitos relacionados.
 
-*Como* estudante,
+US-01 – Visualizar aulas diárias
 
-*Quero* excluir lembretes que não são mais necessários,
+Como estudante, quero visualizar as aulas programadas para cada dia da semana, para organizar minha rotina diária de estudos.
 
-*Para* manter minha lista de atividades organizada.
+Requisitos atendidos: RF-01 e RNF-01.
 
-*Prioridade:* Should Have.
+US-02 – Cadastrar lembrete
 
-### Critérios de aceitação
+Como estudante, quero cadastrar um lembrete de atividade acadêmica, para não me esquecer de tarefas e compromissos importantes.
 
-- O estudante deverá conseguir selecionar um lembrete para excluir.
+Requisitos atendidos: RF-02 e RNF-02.
 
-- Após a exclusão, o lembrete não deverá aparecer na lista de lembretes ativos.
+US-03 – Receber notificações
 
----
+Como estudante, quero receber notificações automáticas sobre meus compromissos próximos, para ser alertado a tempo sem perder prazos.
 
-## HU08 – Marcar lembretes como concluídos
+Requisitos atendidos: RF-03 e RNF-04.
 
-*Como* estudante,
+US-04 – Registrar prazos importantes
 
-*Quero* marcar lembretes como concluídos,
+Como estudante, quero registrar prazos críticos, como exames, trabalhos e rematrícula, para gerir meu calendário escolar de acordo com as regras da instituição.
 
-*Para* acompanhar as atividades que já realizei.
+Requisitos atendidos: RF-04 e RD-01.
 
-*Prioridade:* Could Have.
+US-05 – Buscar e filtrar lembretes
 
-### Critérios de aceitação
+Como estudante, quero buscar e filtrar lembretes por data e tipo de compromisso, para localizar rapidamente uma atividade específica no semestre.
 
-- O estudante deverá conseguir marcar um lembrete como concluído.
+Requisitos atendidos: RF-07.
 
-- O sistema deverá indicar que a atividade foi realizada.
+US-06 – Editar lembrete
 
----
+Como estudante, quero editar as informações de um lembrete existente, para corrigir dados incorretos ou alterar datas.
 
-## Priorização – MoSCoW
+Requisitos atendidos: RF-05.
 
-| Prioridade | Histórias |
+US-07 – Excluir lembrete
 
-|---|---|
+Como estudante, quero excluir um lembrete obsoleto, para manter minha lista de tarefas limpa e organizada.
 
-| Must Have | HU01, HU02 e HU04 |
+Requisitos atendidos: RF-05.
 
-| Should Have | HU03, HU06 e HU07 |
+US-08 – Marcar lembrete como concluído
 
-| Could Have | HU05 e HU08 |
+Como estudante, quero marcar um lembrete como concluído, para acompanhar meu progresso diário nas atividades acadêmicas.
 
+Requisitos atendidos: RF-06.
+
+6. Avaliação INVEST – Ciclo 1
+
+As histórias foram avaliadas considerando os critérios de independência, possibilidade de negociação, valor, estimativa, tamanho e possibilidade de teste.
+
+US-01
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: mantida, focada e independente para a tela inicial.
+
+US-02
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: focada no cadastro rápido em até 1 minuto (RNF-02).
+
+US-03
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: ajustada para incluir gestão de consentimento (opt-in/LGPD).
+
+US-04
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: alinhada à regra de negócio (RD-01) de limites do semestre.
+
+US-05
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: criada para atender à funcionalidade de busca e filtro (RF-07).
+
+US-06
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: pequena e focada estritamente na edição de dados.
+
+US-07
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: totalmente independente das demais histórias.
+
+US-08
+
+I: Sim.
+N: Sim.
+V: Sim.
+E: Sim.
+S: Sim.
+T: Sim.
+
+Observação: substituiu a antiga história técnica de carregamento, que passou a ser tratada como RNF-01, focando na capacidade do usuário.
+
+7. Critérios de aceitação – Ciclo 1
+
+Os critérios foram elaborados em Gherkin para as três histórias mais bem priorizadas, com um cenário de sucesso e um cenário de exceção para cada uma.
+
+7.1 US-01 – Visualizar aulas diárias
+
+Cenário feliz
+
+Dado que o estudante está na tela principal da aplicação.
+
+Quando seleciona o dia "Quarta-feira".
+
+Então o sistema deve exibir a lista de aulas programadas para esse dia com horários, salas e lembretes programados para o dia.
+
+Cenário de exceção
+
+Dado que o estudante está na tela principal da aplicação.
+
+Quando seleciona um dia em que não existem aulas programadas, como em um sábado ou domingo.
+
+Então o sistema deve exibir a mensagem "Não existem aulas programadas para este dia".
+
+7.2 US-02 – Cadastrar lembrete
+
+Cenário feliz
+
+Dado que o estudante está na tela de criação de lembretes.
+
+Quando preenche o título "Prova de engenharia de requisitos", a data "25/10/2026" e clica em "Salvar".
+
+Então o lembrete deve ser salvo com sucesso.
+
+E o estudante deve visualizar o lembrete na lista de atividades do dia indicado.
+
+Cenário de exceção
+
+Dado que o estudante está na tela de criação de lembretes.
+
+Quando tenta enviar o formulário sem preencher o título.
+
+Então o sistema deve exibir a mensagem "O campo título é obrigatório".
+
+E o lembrete não deve ser criado.
+
+7.3 US-04 – Cadastrar prazos importantes
+
+Cenário feliz
+
+Dado que o estudante abre a aba de prazos acadêmicos.
+
+Quando seleciona o tipo "Rematrícula", define o prazo limite para "30/06/2026" e confirma.
+
+Então o prazo deve ficar visível na agenda do estudante com destaque de prioridade.
+
+Cenário de exceção
+
+Dado que o estudante está registrando um novo prazo acadêmico.
+
+Quando coloca uma data que já passou.
+
+Então o sistema deve bloquear o registro e mostrar a mensagem "A data limite não pode ser anterior ao dia atual".
+
+8. Backlog priorizado – Ciclo 1
+
+O backlog foi organizado utilizando a técnica MoSCoW.
+
+1. Must Have – US-01: Visualizar aulas diárias.
+
+2. Must Have – US-02: Cadastrar lembrete.
+
+3. Must Have – US-04: Cadastrar prazos importantes.
+
+4. Must Have – US-05: Visualizar prazos cadastrados.
+
+5. Should Have – US-03: Receber notificações.
+
+6. Should Have – US-06: Editar lembrete.
+
+7. Should Have – US-07: Excluir lembrete.
+
+8. Could Have – US-08: Desempenho e otimização extra, conforme a descrição do backlog do Ciclo 1.
+
+A ordem mantém os itens centrais da primeira entrega como Must Have e preserva a lógica de dependência das notificações. O risco de perda de prazos é tratado cedo por meio do cadastro e visualização de prazos.
+
+9. Definição de Preparado (DoR)
+
+Para que uma história possa entrar em uma Sprint, deverá atender aos seguintes critérios:
+
+- A história possui ID, descrição no formato Como/Quero/Para e benefício claro.
+- Os requisitos relacionados estão identificados e possuem fonte e stakeholder.
+- Os critérios de aceite estão definidos e são testáveis.
+- Exceções e validações relevantes foram identificadas.
+- Dependências com outras histórias ou sistemas foram registradas.
+- Não há ambiguidade relevante sobre dados de entrada e resultado esperado.
+- A equipe consegue estimar e dividir o trabalho sem criar uma nova história técnica.
+- Os requisitos não funcionais aplicáveis possuem métricas, limites e condições de teste.
+
+10. Considerações finais
+
+As histórias de usuário representam as funcionalidades e necessidades identificadas durante as primeiras entregas do Sistema de Lembretes para Estudantes.
+
+Elas servem como referência para o desenvolvimento e os testes, permitindo acompanhar as funcionalidades previstas e seus critérios de aceitação.
