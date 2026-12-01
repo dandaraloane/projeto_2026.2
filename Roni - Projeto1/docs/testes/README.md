@@ -7,7 +7,6 @@ Esta pasta reúne o planejamento, os casos e o relatório de testes do Gerenciad
 - `plano-de-testes.md`: objetivo, escopo, estratégia, ambiente, critérios e métricas.
 - `casos-de-teste.md`: cenários propostos para validação das funcionalidades.
 - `relatorio-de-testes.md`: modelo para registrar resultados reais e divergências.
-- `evidencias/`: diretório destinado a capturas de tela, logs e demais evidências de execução.
 
 ## Importante
 
