@@ -10,4 +10,4 @@ Esta pasta reúne o planejamento, os casos e o relatório de testes do Gerenciad
 
 ## Importante
 
-Os casos foram elaborados a partir da leitura dos códigos-fonte Python e Java disponibilizados. Eles ainda não representam comprovação de execução. Atualize o relatório somente após executar os testes e guardar as evidências correspondentes.
+Os casos foram elaborados a partir da leitura dos códigos-fonte Python e Java disponibilizados. 
